@@ -1,0 +1,10 @@
+# /etc/systemd/system/potomotopro-backup.service
+[Unit]
+Description=Backup POTOMOTOPRO (database + uploads)
+
+[Service]
+Type=oneshot
+User=potomotopro
+Group=potomotopro
+EnvironmentFile=/var/www/potomotopro/shared/.env
+ExecStart=/var/www/potomotopro/current/deploy/backup.sh

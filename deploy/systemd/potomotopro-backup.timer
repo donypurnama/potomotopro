@@ -1,0 +1,11 @@
+# /etc/systemd/system/potomotopro-backup.timer
+[Unit]
+Description=Backup harian POTOMOTOPRO
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

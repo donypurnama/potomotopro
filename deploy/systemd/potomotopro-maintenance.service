@@ -1,0 +1,11 @@
+# /etc/systemd/system/potomotopro-maintenance.service
+[Unit]
+Description=Pemeliharaan POTOMOTOPRO (sesi kedaluwarsa, audit log lama)
+
+[Service]
+Type=oneshot
+User=potomotopro
+Group=potomotopro
+WorkingDirectory=/var/www/potomotopro/current
+EnvironmentFile=/var/www/potomotopro/shared/.env
+ExecStart=/usr/bin/npm run --silent maintenance

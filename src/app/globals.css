@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand: #ed1c2e;
+  /* Merah utama #ed1c2e hanya 4.4:1 terhadap putih (< AA). Untuk tombol & teks merah di latar terang: */
+  --color-brand-strong: #d91a2b;
+  --color-brand-dark: #b5121f;
+  --color-ink: #111216;
+  --color-night: #090a0d;
+  --color-muted: #62656d;
+  --color-line: #d9d9dd;
+  --color-soft: #f4f4f6;
+  --font-sans: var(--font-montserrat), Arial, sans-serif;
+  --container-site: 1240px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    @apply text-ink bg-white font-sans antialiased;
+  }
+}
+
+/* Motif "slash" merah miring dari referensi desain. */
+@utility slash {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1.5rem;
+  background: var(--color-brand);
+  transform: skew(-23deg);
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: min(var(--container-site), calc(100% - 32px));
+  @media (min-width: 640px) {
+    width: min(var(--container-site), calc(100% - 48px));
+  }
+}

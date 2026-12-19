@@ -1,0 +1,40 @@
+# /etc/systemd/system/potomotopro.service
+# Pasang:  sudo cp deploy/systemd/potomotopro.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#          sudo systemctl enable --now potomotopro
+[Unit]
+Description=POTOMOTOPRO website (Next.js)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=potomotopro
+Group=potomotopro
+WorkingDirectory=/var/www/potomotopro/current
+# Berisi secret (DATABASE_URL, dll.). chmod 600, pemilik potomotopro. Format KEY=VALUE tanpa "export".
+EnvironmentFile=/var/www/potomotopro/shared/.env
+Environment=NODE_ENV=production
+# Dengarkan HANYA di loopback: Nginx satu-satunya pintu masuk (rate limit login memercayai X-Real-IP dari Nginx).
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+SyslogIdentifier=potomotopro
+
+# Pengerasan
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+# Hanya dua lokasi yang boleh ditulis: folder upload (shared) dan cache Next di dalam release.
+ReadWritePaths=/var/www/potomotopro/shared /var/www/potomotopro/releases
+# Batasi memori agar VPS kecil tetap responsif.
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target
